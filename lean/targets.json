@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203226-4DE3-InherentTreeWithoutConnectedComplementOrSimplicialProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a two-rooted tree $(H,s,t)$ that is inherent in the not necessarily induced sense and fails the connected complement or simplicial property (CCS)? Equivalently, does there exist such an inherent tree with a connected host graph $G$ that contains a copy of $H$, in which every rooted copy admits an extension and the complement of the vertex set of every copy induces a disconnected graph?",
+          "title": "Inherent two-rooted trees without the CCS property",
+          "value": "This question asks whether the sufficient condition supplied by the connected complement or simplicial property also characterizes inherence for two-rooted trees."
+        },
+        "zh": {
+          "statement": "是否存在一棵在非必为诱导的子图意义下具有固有性，却缺少补集连通或单纯性（CCS）的双根树 $(H,s,t)$？等价地，是否存在这样一棵固有双根树，使得某个含有 $H$ 的副本的连通宿主图 $G$ 中，每个双根副本都可扩张，而且每个 $H$ 的副本的顶点补集所诱导的子图都不连通？",
+          "title": "缺少 CCS 性质的固有双根树",
+          "value": "此问题判定补集连通或单纯性这一充分条件能否进一步刻画双根树的固有性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Gurvich",
+          "Matjaž Krnc",
+          "Martin Milanič",
+          "Mikhail Vyalyi"
+        ],
+        "locator": "Section Eight, Question Eight dot Three, printed page twenty-five",
+        "path": "README.md",
+        "prior_credit": "Gurvich, Krnc, Milanič, and Vyalyi introduced the connected complement or simplicial property, established that it implies inherence, and posed this question.",
+        "revision": "cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
+        "sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1"
+      },
+      "state": "preparing",
+      "target_digest": "84496952ee46176658c1603d43dc872d89c0fb006d1d5064ef281399cc10cd94"
+    }
+  }
 }
