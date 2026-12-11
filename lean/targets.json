@@ -24,6 +24,30 @@
           "value": "此问题判定补集连通或单纯性这一充分条件能否进一步刻画双根树的固有性。"
         }
       },
+      "review": {
+        "boundary_cases": "The roots can coincide or have equal degrees. Empty hosts cannot contain a rooted tree. A host with a simplicial copy is excluded from the smooth-host premise.",
+        "correspondence": {
+          "conclusion": "The target asserts existence of an inherent tree that fails the connected complement or simplicial property, as in the question.",
+          "correspondence": "Classically, negating the universal smooth-host requirement gives a smooth host whose every copy has a nonconnected induced complement. This is the equivalent statement in the manuscript.",
+          "definitions": "The frozen definitions implement non-induced copies, distinct fresh endpoints, closure in the induced complement, avoidability, inherence, smoothness and the connected complement condition.",
+          "hypotheses": "The outer witness is a finite simple tree with degree-ordered roots. Inherence ranges over every containing host, and the connected complement requirement applies to smooth hosts.",
+          "reviewer": "site-review-5kTdYmNtMPWGY9ovjqWKB9A3ghrZfJ-o1M694yILIGw",
+          "scope": "The target quantifies over all finite orders, following the finite graph convention of the paper’s arguments and the fixed problem dossier.",
+          "source_statement": "Question Eight dot Three asks whether a two-rooted tree can be inherent and fail the connected complement or simplicial property."
+        },
+        "dependencies": "Definitions One dot Six and One dot Eight give avoidability and inherence. Definitions Two dot One, Two dot Nine and Two dot Ten give smoothness, connected complement and the property. The target imports Mathlib.",
+        "domains": "Patterns and hosts have independent finite carriers indexed by their orders. A copy is an injective adjacency-preserving map, with its fresh endpoints in the subtype outside the range.",
+        "evidence": {
+          "audit_sha256": "2fa2c77fa21b4ab15feb902f9c1af01ed1ba1b215084515b8695ca9d6fc30749",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93768dc306e996d4f09f884476a2f447f001ab1e9a0b3d2cdbbabee5d2e8ad4f"
+        },
+        "nonvacuity": "A one-vertex tree with a repeated root is a valid pattern, its identity copy is avoidable, and the triangle is a smooth host for it. The full open claim is left for proof or disproof.",
+        "preparer": "site-publication-cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
+        "reviewer": "site-review-5kTdYmNtMPWGY9ovjqWKB9A3ghrZfJ-o1M694yILIGw",
+        "source_sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1",
+        "target_digest": "84496952ee46176658c1603d43dc872d89c0fb006d1d5064ef281399cc10cd94"
+      },
       "source": {
         "authors": [
           "Vladimir Gurvich",
@@ -37,7 +61,7 @@
         "revision": "cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
         "sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84496952ee46176658c1603d43dc872d89c0fb006d1d5064ef281399cc10cd94"
     }
   }
