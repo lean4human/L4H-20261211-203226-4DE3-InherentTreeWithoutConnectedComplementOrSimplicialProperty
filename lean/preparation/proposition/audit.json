@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty carrier supplies no pair of roots. A one-vertex tree can supply both roots at the same vertex.",
+      "clause": "two-rooted-tree-domain",
+      "conclusion": "The outer existential ranges over all finite orders and all rooted tree choices satisfying the degree order.",
+      "definitions": "Treehood is imposed by IsTree. On a finite carrier the cardinality of the neighbor set is the vertex degree.",
+      "dependencies": "Fin enumerates each finite order, SimpleGraph gives simple undirected graphs, and IsTree enforces treehood.",
+      "hypotheses": "The roots lie in the tree and appear in nondecreasing degree order. The roots are permitted to coincide.",
+      "nonvacuity": "A one-vertex tree with its vertex designated twice meets the domain conditions, including the degree inequality.",
+      "quantifiers": "There exist a finite order, a simple graph of that order, and two designated vertices of the same graph.",
+      "scope_and_credit": "The authors define and normalize two-rooted graphs on page four. The finite scope follows their graph arguments and the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the roots coincide the endpoints still must be distinct. With fewer than two outside vertices the copy has no extension.",
+      "clause": "copies-extensions-and-closure",
+      "conclusion": "Reachability in the induced complement is equivalent to a path in the host disjoint from every vertex of the copy.",
+      "definitions": "A graph copy is injective and preserves edges. An extension uses the two indicated root adjacencies and a path in the induced complement closes it.",
+      "dependencies": "The encoding uses the graph copy, the range of its injection, the complementary vertex subtype, adjacency and induced-graph reachability.",
+      "hypotheses": "The endpoints are distinct outside vertices adjacent to the corresponding root images. The host may contain additional edges.",
+      "nonvacuity": "In a triangle each copy of the tree with one vertex and a repeated root has two distinct neighboring outside vertices joined by an edge.",
+      "quantifiers": "For a fixed copy, the two endpoints range over the complement of its full vertex image. Each qualifying ordered pair is tested.",
+      "scope_and_credit": "Section One, subsection Two gives the copy and extension conventions. Definition One dot Six gives avoidability, including simplicial copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The containment implication is vacuous in an empty host. A simplicial copy is avoidable because it has no extensions.",
+      "clause": "inherence",
+      "conclusion": "The conclusion supplies an avoidable rooted copy in the same host and uses that copy throughout the endpoint quantification.",
+      "definitions": "The root images are determined by the chosen embedding. Avoidability is the universal implication from extension to closure.",
+      "dependencies": "Definition One dot Eight uses the notion of avoidability from Definition One dot Six and the adjacency-preserving notion of copy.",
+      "hypotheses": "Containment of the underlying tree is the only host premise in this clause. Both connected and disconnected hosts are included.",
+      "nonvacuity": "The tree itself is a host containing a copy. The identity copy fills the host, so its avoidance obligation is vacuous locally.",
+      "quantifiers": "For every finite host containing a copy, there exists a single rooted copy for which all extensions close.",
+      "scope_and_credit": "The inherence predicate is the authors’ not necessarily induced version in Definition One dot Eight on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A connected host containing a copy of the tree with fewer than two vertices outside that copy fails the smoothness premise.",
+      "clause": "smooth-host",
+      "conclusion": "The three conditions jointly govern which hosts trigger the connected-complement requirement in the property.",
+      "definitions": "A simplicial rooted copy has no extension. The universal extension premise states the absence of such a copy.",
+      "dependencies": "The premise combines Connected, nonempty graph-copy type and the previously defined predicate for distinct external endpoints.",
+      "hypotheses": "Smoothness requires host connectedness, at least one copy of the underlying tree and a valid extension for each rooted copy.",
+      "nonvacuity": "A triangle is smooth for the one-vertex tree with its root repeated because each vertex has two distinct neighbors outside its copy.",
+      "quantifiers": "Each candidate host is considered with all copies of the pattern. For each copy there must exist a pair of extension endpoints.",
+      "scope_and_credit": "Definition Two dot One on page seven supplies exactly the three smoothness conditions for the fixed rooted pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every smooth host leaves at least two vertices outside each copy, so the empty-complement convention does not affect this clause.",
+      "clause": "connected-complement-or-simplicial",
+      "conclusion": "The conclusion asks for one connected complement and does not require connectivity for the complements of all copies.",
+      "definitions": "The tested graph is the host induced on the complement of the copy’s whole vertex image. Its connectivity depends only on that image.",
+      "dependencies": "The property uses the smooth-host premises and the induced graph operation on the complement of the range of a copy.",
+      "hypotheses": "Connectedness, containment and extension of every rooted copy are the three premises imposed on the candidate host.",
+      "nonvacuity": "For the one-vertex pattern in a triangle, the complement of each copy has two vertices joined by the remaining edge.",
+      "quantifiers": "For each smooth host there exists a copy of the underlying pattern whose vertex complement is connected.",
+      "scope_and_credit": "Definitions Two dot Nine and Two dot Ten on page nine specify the connected complement property and its universal smooth-host use.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident roots and tied degrees are allowed. A smooth witness has at least two outside vertices for each copy.",
+      "clause": "question-eight-three",
+      "conclusion": "Every copy in the witnessing host has a nonconnected induced complement. The target is the existence question with this positive polarity.",
+      "definitions": "The inherent and CCS predicates refer to the same tree and ordered roots. The witness formulation is the classical expansion of failed CCS.",
+      "dependencies": "This clause combines the paper’s tree and root conventions, avoidability, inherence, smoothness and connected-complement definitions.",
+      "hypotheses": "The chosen tree is inherent. The witnessing host is connected, contains the tree and admits an extension for each of its rooted copies.",
+      "nonvacuity": "Inherence and smoothness both have finite examples in the checked domain. The existence of a tree satisfying the full conjunction is the open question.",
+      "quantifiers": "The outer claim existentially quantifies one finite rooted tree. Classically, failure of its CCS property supplies one smooth host.",
+      "scope_and_credit": "Gurvich, Krnc, Milanič and Vyalyi pose Question Eight dot Three on page twenty-five. The established implication from CCS to inherence supplies the motivation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93768dc306e996d4f09f884476a2f447f001ab1e9a0b3d2cdbbabee5d2e8ad4f",
+  "repository": "lean4human/L4H-20261211-203226-4DE3-InherentTreeWithoutConnectedComplementOrSimplicialProperty",
+  "reviewer_operation": "site-review-5kTdYmNtMPWGY9ovjqWKB9A3ghrZfJ-o1M694yILIGw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the entire existence question on page twenty-five. Section One, subsection Two fixes the roots, copies, extensions, closure and inherence. Section Two supplies smoothness and the connected complement property. The target retains the ordered roots, all hosts for inherence and all smooth hosts for CCS. The equivalent witness statement is obtained by logically negating the smooth-host requirement. The finite convention is supported by the fixed dossier and the paper’s finite-size choices. The separate conjecture about the six-vertex tree fixes one specified tree and remains a distinct question.",
+  "source_digest": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1",
+  "target_id": "proposition"
+}

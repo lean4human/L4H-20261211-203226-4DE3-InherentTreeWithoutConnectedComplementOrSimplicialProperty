@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. A two-rooted tree is a tree $H$ with specified roots $s,t\\in V(H)$ in the order $d_H(s)\\le d_H(t)$. The roots may coincide.",
+      "id": "two-rooted-tree-domain",
+      "lean_fragment": "  ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (s t : Fin n),\n    H.IsTree ∧ (H.neighborSet s).ncard ≤ (H.neighborSet t).ncard ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy in a host $G$ is represented by an injective adjacency-preserving map $f\\colon V(H)\\to V(G)$, with roots $f(s)$ and $f(t)$. Put $S=f(V(H))$. An extension of this copy uses distinct vertices $x,y\\in V(G)\\setminus S$ such that $f(s)x,f(t)y\\in E(G)$. The extension is closable if $G[V(G)\\setminus S]$ contains an $x$–$y$ path. A copy is avoidable if every extension is closable and simplicial if it has no extension.",
+      "id": "copies-extensions-and-closure",
+      "lean_fragment": "  let isExtension {n m : ℕ} {H : SimpleGraph (Fin n)} {G : SimpleGraph (Fin m)}\n      (f : SimpleGraph.Copy H G) (s t : Fin n)\n      (x y : ((Set.range f)ᶜ : Set (Fin m))) : Prop :=\n    x ≠ y ∧ G.Adj (f s) x.val ∧ G.Adj (f t) y.val\n  let inherent {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), Nonempty (SimpleGraph.Copy H G) →\n      ∃ f : SimpleGraph.Copy H G,\n        ∀ (x y : ((Set.range f)ᶜ : Set (Fin m))),\n          isExtension f s t x y → (G.induce (Set.range f)ᶜ).Reachable x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rooted tree is inherent if every host containing a copy of $H$ contains an avoidable rooted copy.",
+      "id": "inherence",
+      "lean_fragment": "  let inherent {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), Nonempty (SimpleGraph.Copy H G) →\n      ∃ f : SimpleGraph.Copy H G,\n        ∀ (x y : ((Set.range f)ᶜ : Set (Fin m))),\n          isExtension f s t x y → (G.induce (Set.range f)ᶜ).Reachable x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host is smooth for $(H,s,t)$ if it is connected, contains a copy of $H$, and has no simplicial rooted copy.",
+      "id": "smooth-host",
+      "lean_fragment": "  let ccs {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), G.Connected → Nonempty (SimpleGraph.Copy H G) →\n      (∀ f : SimpleGraph.Copy H G, ∃ x y, isExtension f s t x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rooted tree is CCS if every host smooth for $(H,s,t)$ contains a copy of $H$ whose vertex complement induces a connected graph.",
+      "id": "connected-complement-or-simplicial",
+      "lean_fragment": "  let ccs {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), G.Connected → Nonempty (SimpleGraph.Copy H G) →\n      (∀ f : SimpleGraph.Copy H G, ∃ x y, isExtension f s t x y) →\n        ∃ f : SimpleGraph.Copy H G, (G.induce (Set.range f)ᶜ).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a two-rooted tree $(H,s,t)$ that is inherent in the not necessarily induced sense and fails the connected complement or simplicial property (CCS)? Equivalently, does there exist such an inherent tree with a connected host graph $G$ that contains a copy of $H$, in which every rooted copy admits an extension and the complement of the vertex set of every copy induces a disconnected graph?",
+      "id": "question-eight-three",
+      "lean_fragment": "  ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (s t : Fin n),\n    H.IsTree ∧ (H.neighborSet s).ncard ≤ (H.neighborSet t).ncard ∧\n      inherent H s t ∧ ¬ ccs H s t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
+  "reading": {
+    "en": {
+      "contribution": "Express the existence question for finite simple graphs using all hosts in the inherence condition and connected smooth hosts in the connected complement condition.",
+      "credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič and Mikhail Vyalyi defined the connected complement or simplicial property, established its implication to inherence and posed this question.",
+      "motivation": "The connected complement or simplicial property implies inherence when copies can be non-induced subgraphs. The question asks whether this sufficient condition is necessary for two-rooted trees.",
+      "statement": "Does there exist a two-rooted tree $(H,s,t)$ that is inherent in the not necessarily induced sense and fails the connected complement or simplicial property (CCS)? Equivalently, does there exist such an inherent tree with a connected host graph $G$ that contains a copy of $H$, in which every rooted copy admits an extension and the complement of the vertex set of every copy induces a disconnected graph?",
+      "title": "Inherent two-rooted trees without the CCS property"
+    },
+    "zh": {
+      "contribution": "用有限简单图表述原文的存在性问题。固有性对所有含有底树副本的宿主量化，补集连通或单纯性对连通的光滑宿主量化。",
+      "credit": "Vladimir Gurvich、Matjaž Krnc、Martin Milanič 和 Mikhail Vyalyi 提出补集连通或单纯性，证明它蕴含固有性，并提出本问题。",
+      "motivation": "在副本可以是非诱导子图的意义下，补集连通或单纯性是固有性的充分条件。本题询问这个条件对双根树是否也是必要的。",
+      "statement": "是否存在一棵在非必为诱导的子图意义下具有固有性，却缺少补集连通或单纯性（CCS）的双根树 $(H,s,t)$？等价地，是否存在这样一棵固有双根树，使得某个含有 $H$ 的副本的连通宿主图 $G$ 中，每个双根副本都可扩张，而且每个 $H$ 的副本的顶点补集所诱导的子图都不连通？",
+      "title": "缺少 CCS 性质的固有双根树"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203226-4DE3-InherentTreeWithoutConnectedComplementOrSimplicialProperty",
+  "review_scope": {
+    "boundary_cases": "The roots can coincide or have equal degrees. Empty hosts cannot contain a rooted tree. A host with a simplicial copy is excluded from the smooth-host premise.",
+    "correspondence": {
+      "conclusion": "The target asserts existence of an inherent tree that fails the connected complement or simplicial property, as in the question.",
+      "correspondence": "Classically, negating the universal smooth-host requirement gives a smooth host whose every copy has a nonconnected induced complement. This is the equivalent statement in the manuscript.",
+      "definitions": "The frozen definitions implement non-induced copies, distinct fresh endpoints, closure in the induced complement, avoidability, inherence, smoothness and the connected complement condition.",
+      "hypotheses": "The outer witness is a finite simple tree with degree-ordered roots. Inherence ranges over every containing host, and the connected complement requirement applies to smooth hosts.",
+      "reviewer": "site-review-5kTdYmNtMPWGY9ovjqWKB9A3ghrZfJ-o1M694yILIGw",
+      "scope": "The target quantifies over all finite orders, following the finite graph convention of the paper’s arguments and the fixed problem dossier.",
+      "source_statement": "Question Eight dot Three asks whether a two-rooted tree can be inherent and fail the connected complement or simplicial property."
+    },
+    "dependencies": "Definitions One dot Six and One dot Eight give avoidability and inherence. Definitions Two dot One, Two dot Nine and Two dot Ten give smoothness, connected complement and the property. The target imports Mathlib.",
+    "domains": "Patterns and hosts have independent finite carriers indexed by their orders. A copy is an injective adjacency-preserving map, with its fresh endpoints in the subtype outside the range.",
+    "nonvacuity": "A one-vertex tree with a repeated root is a valid pattern, its identity copy is avoidable, and the triangle is a smooth host for it. The full open claim is left for proof or disproof.",
+    "preparer": "site-publication-cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
+    "reviewer": "site-review-5kTdYmNtMPWGY9ovjqWKB9A3ghrZfJ-o1M694yILIGw",
+    "source_sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1",
+    "target_digest": "84496952ee46176658c1603d43dc872d89c0fb006d1d5064ef281399cc10cd94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Martin Milanič",
+      "Mikhail Vyalyi"
+    ],
+    "locator": "Section Eight, Question Eight dot Three, printed page twenty-five",
+    "path": "README.md",
+    "prior_credit": "Gurvich, Krnc, Milanič, and Vyalyi introduced the connected complement or simplicial property, established that it implies inherence, and posed this question.",
+    "revision": "cb42d20dcc071bd432d2fb97bfa98151d0a0d666",
+    "sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1"
+  },
+  "source_digest": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1",
+  "sources": {
+    "README.md": {
+      "sha256": "339f04aa13bfcf294637fc77c432d99968db6308f1f10ab00e14ad22df2055a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isExtension {n m : ℕ} {H : SimpleGraph (Fin n)} {G : SimpleGraph (Fin m)}\n      (f : SimpleGraph.Copy H G) (s t : Fin n)\n      (x y : ((Set.range f)ᶜ : Set (Fin m))) : Prop :=\n    x ≠ y ∧ G.Adj (f s) x.val ∧ G.Adj (f t) y.val\n  let inherent {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), Nonempty (SimpleGraph.Copy H G) →\n      ∃ f : SimpleGraph.Copy H G,\n        ∀ (x y : ((Set.range f)ᶜ : Set (Fin m))),\n          isExtension f s t x y → (G.induce (Set.range f)ᶜ).Reachable x y\n  let ccs {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)), G.Connected → Nonempty (SimpleGraph.Copy H G) →\n      (∀ f : SimpleGraph.Copy H G, ∃ x y, isExtension f s t x y) →\n        ∃ f : SimpleGraph.Copy H G, (G.induce (Set.range f)ᶜ).Connected\n  ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (s t : Fin n),\n    H.IsTree ∧ (H.neighborSet s).ncard ≤ (H.neighborSet t).ncard ∧\n      inherent H s t ∧ ¬ ccs H s t\n",
+    "state": "preparing",
+    "target_digest": "84496952ee46176658c1603d43dc872d89c0fb006d1d5064ef281399cc10cd94"
+  },
+  "target_id": "proposition"
+}
